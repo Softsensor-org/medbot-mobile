@@ -9,7 +9,10 @@ import type { UserProductCreate } from "../types/medical";
 export function useLabelExtraction() {
   return useMutation({
     mutationFn: async (imageBase64: string): Promise<LabelExtractionResponse> => {
-      return productsApi.extractLabel(imageBase64);
+      // The scan flow adds the extracted product to inventory immediately
+      // after the user confirms the result. Ask msrv to create (or reuse) the
+      // catalog product so the subsequent inventory request has a product_id.
+      return productsApi.extractLabel(imageBase64, true);
     },
   });
 }
