@@ -91,8 +91,6 @@
     "@expo/metro-config": {
       "postcss": "8.5.28"
     },
-    "expo-router": {
-      "query-string": "9.5.1"
-    }
+    "query-string": "9.5.1"
   }
 }
