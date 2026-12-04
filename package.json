@@ -19,7 +19,7 @@
   "jest": {
     "preset": "jest-expo",
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|react-native-sse|react-native-toast-message|react-native-mmkv|react-native-markdown-display)"
+      "node_modules/(?!(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|react-native-sse|react-native-toast-message|react-native-mmkv|react-native-markdown-display|query-string|filter-obj|split-on-first|decode-uri-component)"
     ],
     "setupFilesAfterEnv": [
       "<rootDir>/__tests__/setup.ts"
@@ -86,5 +86,11 @@
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.56.1"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@expo/metro-config": {
+      "postcss": "8.5.28"
+    },
+    "query-string": "9.5.1"
+  }
 }

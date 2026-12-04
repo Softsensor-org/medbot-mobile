@@ -13,9 +13,14 @@ class ProductsApiService extends BaseApiService {
     super("/api/v1/products");
   }
 
-  async extractLabel(imageBase64: string): Promise<LabelExtractionResponse> {
+  async extractLabel(imageBase64: string, autoCreate = false): Promise<LabelExtractionResponse> {
     return this.post<LabelExtractionResponse>("/extract-label", {
-      image_base64: imageBase64,
+      // Expo returns the base64 payload without the data URL prefix, while
+      // msrv passes this directly to a vision model and requires a data URL.
+      image_base64: imageBase64.startsWith("data:image/")
+        ? imageBase64
+        : `data:image/jpeg;base64,${imageBase64}`,
+      auto_create: autoCreate,
     });
   }
 
@@ -28,15 +33,15 @@ class ProductsApiService extends BaseApiService {
   }
 
   async getUserProducts(): Promise<UserProduct[]> {
-    return this.get<UserProduct[]>("/user");
+    return this.get<UserProduct[]>("/inventory");
   }
 
   async addUserProduct(payload: UserProductCreate): Promise<UserProduct> {
-    return this.post<UserProduct>("/user", payload);
+    return this.post<UserProduct>("/inventory", payload);
   }
 
   async removeUserProduct(userProductId: number): Promise<void> {
-    return this.delete<void>(`/user/${userProductId}`);
+    return this.delete<void>(`/inventory/${userProductId}`);
   }
 
   async checkSafety(req: SafetyAssessmentRequest): Promise<SafetyAssessmentResponse> {
