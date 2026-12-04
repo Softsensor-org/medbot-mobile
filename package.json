@@ -19,7 +19,7 @@
   "jest": {
     "preset": "jest-expo",
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|react-native-sse|react-native-toast-message|react-native-mmkv|react-native-markdown-display)"
+      "node_modules/(?!(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|react-native-sse|react-native-toast-message|react-native-mmkv|react-native-markdown-display|query-string|filter-obj|split-on-first|decode-uri-component)"
     ],
     "setupFilesAfterEnv": [
       "<rootDir>/__tests__/setup.ts"
@@ -40,10 +40,10 @@
     "@react-native-community/netinfo": "11.4.1",
     "@tanstack/react-query": "^5.90.21",
     "@tanstack/react-query-persist-client": "^5.90.24",
-    "axios": "^1.13.5",
+    "axios": "^1.20.0",
     "axios-retry": "^4.5.0",
     "date-fns": "^4.1.0",
-    "expo": "~57.0.24",
+    "expo": "~54.0.33",
     "expo-auth-session": "~7.0.10",
     "expo-camera": "~17.0.10",
     "expo-constants": "~18.0.13",
@@ -70,7 +70,7 @@
     "react-native-sse": "^1.2.1",
     "react-native-toast-message": "^2.3.3",
     "react-native-web": "^0.21.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -86,5 +86,13 @@
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.56.1"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@expo/metro-config": {
+      "postcss": "8.5.28"
+    },
+    "expo-router": {
+      "query-string": "9.5.1"
+    }
+  }
 }
