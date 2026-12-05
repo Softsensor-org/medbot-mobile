@@ -45,29 +45,38 @@ export default function LabelScanScreen() {
         quality: 0.8,
         base64: true,
       });
-      if (p) {
-        setPhoto(p);
-        setImageBase64(p.base64 ?? null);
-        setPhase("preview");
+      if (!p?.base64) {
+        Alert.alert("Photo unavailable", "Take another photo or choose one from your gallery.");
+        return;
       }
-    } catch (e) {
-      console.error("Capture error", e);
+      setPhoto(p);
+      setImageBase64(p.base64);
+      setPhase("preview");
+    } catch {
+      Alert.alert("Camera unavailable", "Try again or choose a photo from your gallery.");
     } finally {
       setIsCapturing(false);
     }
   }, [isCapturing]);
 
   const pickFromGallery = useCallback(async () => {
-    const pickerResult = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-      base64: true,
-    });
-    if (!pickerResult.canceled && pickerResult.assets[0]) {
+    try {
+      const pickerResult = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        quality: 0.8,
+        base64: true,
+      });
+      if (pickerResult.canceled) return;
       const asset = pickerResult.assets[0];
+      if (!asset?.base64) {
+        Alert.alert("Photo unavailable", "Choose another photo of the label.");
+        return;
+      }
       setPhoto({ uri: asset.uri, width: asset.width, height: asset.height } as CameraCapturedPicture);
-      setImageBase64(asset.base64 ?? null);
+      setImageBase64(asset.base64);
       setPhase("preview");
+    } catch {
+      Alert.alert("Gallery unavailable", "Try opening your gallery again.");
     }
   }, []);
 
@@ -356,6 +365,9 @@ function ResultsView({
 
       {/* Action buttons */}
       <View style={styles.resultsActions}>
+        {result.product_id == null && (
+          <Text style={styles.usageText}>We couldn’t identify a product to add. Try a clearer photo of the label.</Text>
+        )}
         {result.product_id != null && (
           <TouchableOpacity
             style={styles.primaryBtn}
